@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang='it'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Quiz Misterioso</title>
+<style>
+    body { font-family: 'Arial', sans-serif; background-color: #0e1a2b; color: #f5f5f5; text-align: center; margin: 0; padding: 0; }
+    .container { max-width: 800px; margin: auto; padding: 20px; }
+    h1 { font-size: 2.5em; margin-bottom: 10px; color: #d4af37; }
+    .question { display: none; margin-top: 20px; }
+    .options button { display: block; margin: 10px auto; padding: 10px; width: 80%; background-color: #1f2f47; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    .options button:hover { background-color: #2e4a6d; }
+    #result { display: none; font-size: 1.5em; margin-top: 30px; color: #d4af37; }
+    .cover { margin-bottom: 30px; }
+    .cover img { width: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class='container'>
+    <div class='cover'>
+        <img src='cover.png' alt='Copertina enigmatica'>
+        <h1>Quiz Misterioso</h1>
+        <p>Risolvi gli indovinelli e scopri la destinazione segreta!</p>
+        <button onclick='startQuiz()'>Inizia</button>
+    </div>
+    <div id='quiz'>
+        <div class='question' id='q1'>
+            <h2>1. Questa città è costruita su sette colli, ma non è Roma. Quale città potrebbe essere?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(1,false)'>Vienna</button>
+                <button onclick='nextQuestion(1,true)'>Edimburgo</button>
+                <button onclick='nextQuestion(1,false)'>Praga</button>
+            </div>
+        </div>
+        <div class='question' id='q2'>
+            <h2>2. Un vulcano spento fa da sfondo a passeggiate panoramiche. Quale tipo di formazione è?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(2,false)'>Caldera</button>
+                <button onclick='nextQuestion(2,true)'>Arthur's Seat</button>
+                <button onclick='nextQuestion(2,false)'>Mesa</button>
+            </div>
+        </div>
+        <div class='question' id='q3'>
+            <h2>3. Un famoso scrittore ha creato qui un personaggio con una cicatrice a forma di fulmine. Chi è?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(3,false)'>Sherlock Holmes</button>
+                <button onclick='nextQuestion(3,true)'>Harry Potter</button>
+                <button onclick='nextQuestion(3,false)'>Peter Pan</button>
+            </div>
+        </div>
+        <div class='question' id='q4'>
+            <h2>4. Ogni estate, questa città diventa il palcoscenico di migliaia di artisti. Qual è il tema principale?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(4,true)'>Arte e spettacolo</button>
+                <button onclick='nextQuestion(4,false)'>Sport</button>
+                <button onclick='nextQuestion(4,false)'>Moda</button>
+            </div>
+        </div>
+        <div class='question' id='q5'>
+            <h2>5. Il simbolo di questa città è un animale che non esiste nella realtà. Quale?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(5,false)'>Drago</button>
+                <button onclick='nextQuestion(5,true)'>Unicorno</button>
+                <button onclick='nextQuestion(5,false)'>Grifone</button>
+            </div>
+        </div>
+        <div class='question' id='q6'>
+            <h2>6. Il piatto tipico è fatto con interiora di animale, avena e spezie. Qual è?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(6,true)'>Haggis</button>
+                <button onclick='nextQuestion(6,false)'>Paella</button>
+                <button onclick='nextQuestion(6,false)'>Gulasch</button>
+            </div>
+        </div>
+        <div class='question' id='q7'>
+            <h2>7. Questa città è capitale di una nazione il cui fiore simbolo è il cardo. Qual è la nazione?</h2>
+            <div class='options'>
+                <button onclick='nextQuestion(7,false)'>Irlanda</button>
+                <button onclick='nextQuestion(7,true)'>Scozia</button>
+                <button onclick='nextQuestion(7,false)'>Galles</button>
+            </div>
+        </div>
+    </div>
+    <div id='result'></div>
+</div>
+<script>
+let score = 0;
+function startQuiz(){
+    document.querySelector('.cover').style.display='none';
+    document.getElementById('q1').style.display='block';
+}
+function nextQuestion(num,correct){
+    if(correct){ score++; }
+    document.getElementById('q'+num).style.display='none';
+    if(num<7){
+        document.getElementById('q'+(num+1)).style.display='block';
+    } else {
+        showResult();
+    }
+}
+function showResult(){
+    let resultDiv = document.getElementById('result');
+    resultDiv.style.display='block';
+    if(score>=5){
+        resultDiv.innerHTML = "<p><strong>Frase enigmatica:</strong><br>Sei pronto? Dove il vento racconta storie, le colline custodiscono segreti e un castello veglia dall’alto. Preparati a camminare lungo un miglio regale...</p>";
+    } else {
+        resultDiv.innerHTML = "<p>Hai ottenuto "+score+" risposte corrette. Riprova per scoprire la destinazione!</p>";
+    }
+}
+</script>
+</body>
+</html>
